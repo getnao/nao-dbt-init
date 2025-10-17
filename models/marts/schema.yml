@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fct_messages
+    description: Fact table containing enriched email message data for analytics
+    columns:
+      - name: message_id
+        description: Unique identifier for each message
+        tests:
+          - unique
+          - not_null
+      - name: thread_id
+        description: Thread identifier grouping related messages
+      - name: message_timestamp
+        description: Timestamp when the message was sent/received
+        tests:
+          - not_null
+      - name: message_date
+        description: Date of the message (date part only)
+      - name: message_year
+        description: Year the message was sent
+      - name: message_month
+        description: Month the message was sent (1-12)
+      - name: message_day_of_week
+        description: Day of week (1=Sunday, 7=Saturday)
+      - name: message_hour
+        description: Hour of day the message was sent (0-23)
+      - name: time_category
+        description: Categorized time period (business_hours, evening, off_hours)
+      - name: day_type
+        description: Whether message was sent on weekday or weekend
+      - name: sender_email
+        description: Email address of the sender
+      - name: recipient_email
+        description: Email address of the recipient
+      - name: subject
+        description: Subject line of the email
+      - name: snippet
+        description: Short preview of the message content
+      - name: snippet_length
+        description: Character length of the snippet
+      - name: size_estimate
+        description: Estimated size of the message in bytes
+      - name: message_direction
+        description: Whether message was sent, received, or other
+        tests:
+          - accepted_values:
+              values: ['sent', 'received', 'other']

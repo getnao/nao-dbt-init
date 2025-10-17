@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: airbyte_gmail
+    description: Gmail data extracted via Airbyte
+    database: nao-production
+    schema: airbyte_gmail
+    tables:
+      - name: messages
+        description: Basic message metadata
+        columns:
+          - name: id
+            description: Unique message ID
+            tests:
+              - unique
+              - not_null
+          - name: threadId
+            description: Thread ID this message belongs to
+          - name: _airbyte_extracted_at
+            description: Timestamp when data was extracted
+
+      - name: messages_details
+        description: Detailed message information including payload
+        columns:
+          - name: id
+            description: Unique message ID
+            tests:
+              - unique
+              - not_null
+          - name: payload
+            description: JSON payload containing message headers and body
+          - name: snippet
+            description: Short snippet of message content
+          - name: threadId
+            description: Thread ID this message belongs to
+          - name: internalDate
+            description: Internal timestamp of the message
+          - name: sizeEstimate
+            description: Estimated size of the message in bytes

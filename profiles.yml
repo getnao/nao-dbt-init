@@ -1,0 +1,11 @@
+email_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: nao-production
+      dataset: dev_dbt
+      location: EU
+      threads: 4
+      timeout_seconds: 300
