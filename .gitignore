@@ -2,7 +2,15 @@
 .venv/
 
 # VSCode settings
-.vscode
+.vscode/
 
 # Log files
-logs
+logs/
+
+# dbt
+target/
+dbt_packages/
+*.log
+
+.gitignore
+.naorules
